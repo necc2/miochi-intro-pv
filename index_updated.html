@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#f4c8d4">
+<title>Retro PC Intro - Miochi</title>
+<style>
+:root{--pink:#e9aebe;--pink2:#f5d4dc;--cream:#f8efd9;--ink:#554653;--dark:#463c4a;--shadow:#b98298;--pixel: "Courier New",monospace}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#29252d;color:var(--ink);font-family:var(--pixel);overflow:hidden}
+body{display:grid;place-items:center}.wrap{width:min(100vw,56.25vh);height:min(177.777vw,100vh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:10px}
+.stage{position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;background:var(--cream);border:7px solid #d5b9bd;box-shadow:0 0 0 3px #f7e9d9,0 18px 50px #0008;image-rendering:pixelated}
+.screen{position:absolute;inset:0;overflow:hidden;background:var(--cream)}
+.crt:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:30;background:repeating-linear-gradient(to bottom,transparent 0 3px,#604b5a0b 4px 5px);mix-blend-mode:multiply}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .55s ease;}
+.scene.active{opacity:1;visibility:visible}
+/* boot */
+#boot{background:#28232d;color:#f7e9d9;display:grid;place-items:center}
+.boot-center{width:76%;text-align:center;transform:translateY(-2%)}
+.boot-mark{width:76px;height:58px;margin:0 auto 28px;position:relative;border:4px solid #f2cbd5;background:#f7e9d9;box-shadow:7px 7px 0 #a9778b}
+.boot-mark:before{content:"";position:absolute;left:8px;right:8px;top:8px;height:29px;background:linear-gradient(135deg,#efb8c9,#f7e9d9)}
+.boot-mark:after{content:"";position:absolute;width:34px;height:4px;background:#f2cbd5;bottom:-13px;left:17px;box-shadow:0 7px 0 #f2cbd5}
+.boot-title{font-size:clamp(13px,3.3vw,18px);letter-spacing:.13em;margin-bottom:34px;color:#f7e9d9}
+.progress-shell{height:17px;border:3px solid #f2cbd5;padding:2px;background:#423744}
+.progress-fill{height:100%;width:0;background:repeating-linear-gradient(90deg,#f0bdcd 0 10px,#f7e5dc 10px 13px);}
+.boot-small{display:none;font-size:9px;letter-spacing:.12em;margin-top:14px;color:#d7b7c2}
+/* desktop */
+#desktop{background:linear-gradient(145deg,#f7e9d9,#f2cbd5 70%,#e8b8c9)}
+.wallpaper{position:absolute;inset:0;background:radial-gradient(ellipse at 78% 18%,#fff8e9aa 0 13%,transparent 14%),linear-gradient(135deg,#f8eedc 0 38%,#efc5d1 38% 70%,#e6aebf 70%);}
+.wallpaper:before,.wallpaper:after{content:"";position:absolute;border:2px solid #fff7e7aa;border-radius:50%;width:55vw;height:55vw;max-width:310px;max-height:310px;right:-18%;bottom:9%;box-shadow:0 0 0 14px #fff5e044,0 0 0 28px #fff5e033}
+.wallpaper:after{width:28vw;height:28vw;right:14%;bottom:25%;background:#fff5e044}
+.topbar{position:absolute;left:0;right:0;top:0;height:31px;background:#e8c4ca;border-bottom:2px solid #fff0df;box-shadow:0 2px 0 #b9869b;display:flex;align-items:center;padding:0 10px;font-size:10px;letter-spacing:.08em}
+.topbar .tiny-square{width:10px;height:10px;background:#f8efdc;border:1px solid #99798a;margin-right:8px;box-shadow:2px 2px 0 #b98a9b}
+.desktop-icon{position:absolute;top:69px;left:25px;width:78px;text-align:center;font-size:10px;line-height:1.35;color:#554653;text-shadow:1px 1px #fff8e8;opacity:0;transform:translateY(8px)}
+.desktop-icon.show{animation:iconIn .45s steps(5) forwards}
+@keyframes iconIn{to{opacity:1;transform:translateY(0)}}
+.magnify{width:43px;height:43px;margin:0 auto 7px;position:relative;background:#f8efd9;border:3px solid #806779;box-shadow:4px 4px 0 #b17f94;transition:transform .09s steps(1),box-shadow .09s steps(1),background .09s steps(1)}
+.desktop-icon.clicked .magnify{transform:translate(3px,3px);box-shadow:1px 1px 0 #b17f94;background:#e8c1cc}
+.desktop-icon.clicked{filter:brightness(.94)}
+.magnify:before{content:"";position:absolute;width:17px;height:17px;border:3px solid #8b6c81;border-radius:50%;left:7px;top:6px;background:#f4cbd6}
+.magnify:after{content:"";position:absolute;width:13px;height:4px;background:#8b6c81;transform:rotate(45deg);left:23px;top:25px;box-shadow:1px 1px #fff}
+/* search window */
+.window{position:absolute;left:8%;top:29%;width:84%;background:#f5e9d8;border:3px solid #fff8e9;box-shadow:5px 5px 0 #a87990,0 0 0 2px #a77d91;opacity:0;transform:scale(.88) translateY(12px);transform-origin:center;}
+.window.open{animation:windowIn .38s steps(5) forwards}
+@keyframes windowIn{to{opacity:1;transform:scale(1) translateY(0)}}
+.titlebar{height:27px;background:linear-gradient(90deg,#d99fb4,#edc2cd);border-bottom:2px solid #b88b9c;display:flex;align-items:center;justify-content:space-between;padding:0 7px;font-size:10px;color:#51414f;letter-spacing:.05em}
+.closebox{width:15px;height:15px;background:#f7eddb;border:2px outset #fff8e8;text-align:center;line-height:11px;font-size:10px}
+.window-body{padding:20px 13px 17px;text-align:center}
+.search-logo{font-size:clamp(17px,5vw,24px);letter-spacing:.1em;color:#9d7187;text-shadow:1px 1px #fff}
+.search-sub{font-size:8px;margin:7px 0 18px;color:#927b83}
+.search-field{height:38px;border:2px inset #c6b1a9;background:#fffaf0;display:flex;align-items:center;padding:0 9px;text-align:left;font-family:var(--pixel);font-size:clamp(13px,3.6vw,17px);color:#554653;letter-spacing:.03em}
+.query{white-space:nowrap}.caret{display:inline-block;width:8px;height:16px;background:#a87990;vertical-align:middle;margin-left:2px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.search-button{display:inline-block;margin-top:13px;padding:7px 21px;background:#e7c1cb;border:2px outset #fff4e5;box-shadow:2px 2px 0 #b98b9d;font-size:10px;color:#554653}
+.search-button.pressed{border-style:inset;transform:translate(2px,2px);box-shadow:none}
+/* cursor */
+.cursor{position:absolute;z-index:25;width:22px;height:29px;left:70%;top:76%;opacity:0;pointer-events:none;filter:drop-shadow(1px 1px 0 #fff);transition:left 1.05s cubic-bezier(.22,.75,.25,1),top 1.05s cubic-bezier(.22,.75,.25,1),opacity .2s}
+.cursor svg{width:100%;height:100%}.cursor.visible{opacity:1}.cursor.tap{animation:tap .22s steps(2) 1}
+@keyframes tap{0%,100%{transform:translate(0,0) scale(1)}45%{transform:translate(2px,3px) scale(.78)}}
+/* search result / transition */
+#result{background:#f7ecdb;display:grid;place-items:center}
+.result-card{width:82%;text-align:center;border:3px solid #fff9ea;outline:2px solid #b58a9b;box-shadow:6px 6px 0 #b58a9b;padding:24px 12px;background:#f4e6d7;opacity:0;transform:translateY(10px)}
+.result-card.show{animation:windowIn .5s steps(5) forwards}
+.result-icon{font-size:29px;color:#d39bad;margin-bottom:13px}.result-query{font-size:clamp(15px,4.2vw,20px);margin:0 0 12px;letter-spacing:.08em}.result-line{height:2px;background:#d8b5bf;margin:10px auto;width:70%}.result-caption{font-size:9px;color:#927b83;letter-spacing:.1em}
+.flash{position:absolute;inset:0;background:#fff8e9;opacity:0;z-index:20;pointer-events:none}.flash.on{animation:flash .5s ease-out}@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+
+/* 1990 date clues */
+.boot-date{font-size:9px;letter-spacing:.13em;color:#d7b7c2;margin:-20px 0 18px}
+.date-stamp{margin-left:auto;color:#745766;font-size:9px;letter-spacing:.08em}
+/* analog clock transition */
+#timeJump{background:radial-gradient(circle at 50% 42%,#fff9ee 0 22%,#f1d5dc 68%,#d9aabd);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px}
+.clock-face{width:70%;max-width:310px;aspect-ratio:1;border-radius:50%;position:relative;background:radial-gradient(circle at 35% 28%,#fffef8,#f2e6d7 72%,#d9c2b7);border:9px solid #b88e82;box-shadow:0 0 0 5px #f9eadb,0 0 0 8px #8e6d70, inset 0 4px 14px #8a6b6655,0 18px 32px #79566b55}
+.clock-face:before{content:"";position:absolute;inset:8px;border:2px solid #c9a58e;border-radius:50%;box-shadow:inset 0 0 0 3px #fff9ee}
+.clock-face:after{content:"";position:absolute;inset:18px;border-radius:50%;background:repeating-conic-gradient(from 0deg,#806a67 0deg 1deg,transparent 1deg 6deg);mask:radial-gradient(circle,transparent 0 87%,#000 88% 91%,transparent 92%);}
+.clock-number{position:absolute;z-index:2;left:50%;top:50%;font: bold clamp(13px,4vw,20px) Georgia,serif;color:#735b5c;width:24px;height:24px;text-align:center;line-height:24px;transform:translate(-50%,-50%)}
+.n12{top:13%}.n1{left:70%;top:20%}.n2{left:82%;top:35%}.n3{left:87%;top:50%}.n4{left:82%;top:65%}.n5{left:70%;top:80%}.n6{top:87%}.n7{left:30%;top:80%}.n8{left:18%;top:65%}.n9{left:13%;top:50%}.n10{left:18%;top:35%}.n11{left:30%;top:20%}
+.clock-hand{position:absolute;z-index:4;left:50%;bottom:50%;border-radius:8px;transform-origin:50% 100%;transform:translateX(-50%) rotate(0deg)}
+.hour-hand{height:25%;width:7px;background:#594b51}.minute-hand{height:36%;width:5px;background:#80606d}.second-hand{height:40%;width:2px;background:#d16f91}
+.clock-pin{position:absolute;z-index:5;width:15px;height:15px;border-radius:50%;left:calc(50% - 7.5px);top:calc(50% - 7.5px);background:radial-gradient(circle at 35% 30%,#fff,#9b737d 65%,#594b51)}
+.clock-face.spin .hour-hand{animation:clockHour 2.5s linear infinite}.clock-face.spin .minute-hand{animation:clockMinute .48s linear infinite}.clock-face.spin .second-hand{animation:clockSecond .12s linear infinite}
+@keyframes clockHour{to{transform:translateX(-50%) rotate(360deg)}}@keyframes clockMinute{to{transform:translateX(-50%) rotate(360deg)}}@keyframes clockSecond{to{transform:translateX(-50%) rotate(360deg)}}
+.time-caption{font-size:10px;letter-spacing:.22em;color:#80616f}
+/* present-day desktop search */
+#modern{background:linear-gradient(145deg,#fdfaff,#f4eaf9 55%,#e7d9f2);color:#5e526b}
+.modern-topbar{position:absolute;top:0;left:0;right:0;height:42px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ded1e9;background:#ffffff9c;font:11px Arial,sans-serif;letter-spacing:.08em;color:#89779c}
+.modern-content{position:absolute;left:8%;right:8%;top:29%;text-align:center}
+.modern-logo{font: bold clamp(35px,10vw,52px) Arial,sans-serif;letter-spacing:-.07em;color:#76658e}.modern-logo span{color:#d58eaf}
+.modern-tagline{font:9px Arial,sans-serif;letter-spacing:.22em;color:#aa98b7;margin:9px 0 34px}
+.modern-field{height:48px;border-radius:26px;background:#fff;border:1px solid #e8deee;box-shadow:0 7px 22px #9c86ae24;display:flex;align-items:center;text-align:left;padding:0 17px;font:15px Arial,sans-serif;color:#554b61}
+#modernCaret{width:1px;height:19px;background:#9c83b4;margin-left:3px;animation:blink .8s steps(1) infinite}
+.modern-search-button{margin:18px auto 0;width:max-content;padding:11px 27px;border-radius:22px;background:#e9d9f0;color:#695979;font:12px Arial,sans-serif;box-shadow:0 4px 12px #a68cb222}
+.modern-footer{position:absolute;bottom:8%;width:100%;text-align:center;font:9px Arial,sans-serif;letter-spacing:.2em;color:#b4a5c0}
+/* result expands directly into Miochi: no phone interlude */
+#modernResult{background:linear-gradient(145deg,#fbf8ff,#eee5f6);padding:16% 8%;display:block;color:#62566e}
+.modern-result-top{font:12px Arial,sans-serif;color:#8d7c9d;border-bottom:1px solid #ded4e8;padding-bottom:13px;margin-top:9%}
+.modern-result-top span{float:right;color:#b1a2bc}
+.modern-profile{margin-top:22px;background:#fff;border:1px solid #e9e1ef;border-radius:13px;padding:12px;display:flex;gap:13px;align-items:center;box-shadow:0 10px 26px #9a83ac24;transform-origin:50% 50%;transition:transform 1.35s cubic-bezier(.18,.75,.25,1),opacity 1.1s}
+.profile-image{width:104px;height:116px;flex:0 0 104px;border-radius:9px;overflow:hidden;background:linear-gradient(145deg,#f8e4f0,#e9e4f8);display:grid;place-items:center}
+.profile-image img{width:100%;height:100%;object-fit:contain}.profile-image.no-image:after{content:'♡';font-size:34px;color:#d59fbd}
+.profile-name{font:bold 17px Arial,sans-serif;color:#65536f}.profile-url{font:9px Arial,sans-serif;color:#a18eae;margin-top:7px}.profile-note{font:11px Arial,sans-serif;color:#8b789a;margin-top:12px}
+.modern-profile.expand{transform:scale(3.6);opacity:0}
+#modernResult.expanding:after{content:"";position:absolute;inset:0;background:#fff;animation:whiteFlash .8s ease forwards;pointer-events:none}
+@keyframes whiteFlash{0%{opacity:0}35%{opacity:.95}100%{opacity:1}}
+#miochiScene{background:radial-gradient(ellipse at 50% 42%,#fff 0,#fff4fa 42%,#e9d5f0 100%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:5% 7% 12%;}
+.miochi-light{position:absolute;width:95%;height:70%;top:5%;border-radius:50%;background:#fff;filter:blur(42px);opacity:.75}
+.miochi-full{position:relative;z-index:2;width:100%;height:75%;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(24px) scale(.92);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.miochi-full.show{opacity:1;transform:translateY(0) scale(1)}.miochi-full img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 12px 18px #9877a044)}
+.miochi-greeting{position:relative;z-index:3;font:italic clamp(24px,7vw,34px) Georgia,serif;color:#bd79a0;opacity:0;transform:translateY(12px);transition:.7s ease;margin-top:2%}.miochi-greeting.show{opacity:1;transform:translateY(0)}
+.miochi-name{position:relative;z-index:3;font:9px Arial,sans-serif;letter-spacing:.25em;color:#a58aab;margin-top:9px}
+
+.controls{display:flex;gap:10px;align-items:center;justify-content:center;color:#eee;font:12px Arial,sans-serif}.controls button{border:1px solid #e6c7d0;background:#f3d5dc;color:#554653;padding:9px 18px;border-radius:3px;font-weight:600}.hint{font:10px Arial,sans-serif;color:#c9bdc7}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <main class="stage crt" id="stage" aria-label="90年代風レトロPCアニメーション">
+  <section class="scene active" id="boot">
+   <div class="boot-center"><div class="boot-mark"></div><div class="boot-title">LOADING...</div><div class="boot-date">SYSTEM DATE : 1990.06.15</div><div class="progress-shell"><div class="progress-fill" id="progress"></div></div></div>
+  </section>
+  <section class="scene" id="desktop">
+   <div class="wallpaper"></div><div class="topbar"><span class="tiny-square"></span><span>DESKTOP</span><span class="date-stamp">JUNE 1990</span></div>
+   <div class="desktop-icon" id="searchIcon"><div class="magnify" id="magnifyTarget"></div>SEARCH</div>
+   <div class="window" id="searchWindow">
+    <div class="titlebar"><span>SEARCH TOOL</span><span class="closebox">×</span></div>
+    <div class="window-body"><div class="search-logo">SEARCH</div><div class="search-sub">FIND SOMETHING WONDERFUL</div><div class="search-field"><span class="query" id="query"></span><span class="caret" id="caret"></span></div><div class="search-button" id="searchButton">SEARCH</div></div>
+   </div>
+  </section>
+  <section class="scene" id="result"><div class="result-card" id="resultCard"><div class="result-icon">✳</div><div class="result-query">来栖みお</div><div class="result-line"></div><div class="result-caption">検索結果：0件</div></div></section>
+  <section class="scene" id="timeJump">
+   <div class="clock-face" id="clockFace">
+    <div class="clock-number n12">12</div><div class="clock-number n1">1</div><div class="clock-number n2">2</div><div class="clock-number n3">3</div><div class="clock-number n4">4</div><div class="clock-number n5">5</div><div class="clock-number n6">6</div><div class="clock-number n7">7</div><div class="clock-number n8">8</div><div class="clock-number n9">9</div><div class="clock-number n10">10</div><div class="clock-number n11">11</div>
+    <div class="clock-hand hour-hand" id="hourHand"></div><div class="clock-hand minute-hand" id="minuteHand"></div><div class="clock-hand second-hand" id="secondHand"></div><div class="clock-pin"></div>
+   </div><div class="time-caption">TIME MOVES FORWARD</div>
+  </section>
+  <section class="scene" id="modern">
+   <div class="modern-topbar"><span>◈ MIO SEARCH</span><span>2026</span></div>
+   <div class="modern-content"><div class="modern-logo">search<span>.</span></div><div class="modern-tagline">DISCOVER YOUR WORLD</div>
+    <div class="modern-field"><span id="modernQuery"></span><i id="modernCaret"></i></div><div class="modern-search-button" id="modernSearchButton">検索　⌕</div>
+   </div><div class="modern-footer">A NEW WAY TO FIND</div>
+  </section>
+  <section class="scene" id="modernResult">
+   <div class="modern-result-top">検索結果 <span>約 1 件</span></div>
+   <div class="modern-profile" id="modernProfile"><div class="profile-image"><img src="miochi.png" alt="来栖みお" onerror="this.style.display='none';this.parentElement.classList.add('no-image')"></div><div class="profile-info"><div class="profile-name">来栖みお</div><div class="profile-url">PROFILE / KURUSU MIO</div><div class="profile-note">見つけた。</div></div></div>
+  </section>
+  <section class="scene" id="miochiScene"><div class="miochi-light"></div><div class="miochi-full" id="miochiFull"><img src="miochi.png" alt="来栖みお" onerror="this.style.opacity='0'"></div><div class="miochi-greeting" id="miochiGreeting">はじめまして！</div><div class="miochi-name">KURUSU MIO</div></section>
+  <div class="cursor" id="cursor"><svg viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg"><path d="M2 1 L2 25 L8 19 L13 30 L17 28 L12 17 L21 17 Z" fill="#fff9ed" stroke="#4d4050" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+  <div class="flash" id="flash"></div>
+ </main>
+ <div class="controls"><button id="play">▶ 再生</button><span class="hint">縦型プレビュー 9:16</span></div>
+</div>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const scenes=['boot','desktop','result','timeJump','modern','modernResult','miochiScene'];
+ let timers=[],playing=false,audioCtx=null,raf=0;
+ const clear=()=>{timers.forEach(clearTimeout);timers=[];if(raf)cancelAnimationFrame(raf)};
+ const later=(fn,ms)=>timers.push(setTimeout(()=>{if(playing)fn()},ms));
+ function sound(freq=700,duration=.045,type='square',volume=.025){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,audioCtx.currentTime);g.gain.setValueAtTime(volume,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}}
+ function show(id){scenes.forEach(s=>$(s).classList.toggle('active',s===id))}
+ function moveCursorTo(el){const c=$('cursor'),stage=$('stage'),r=el.getBoundingClientRect(),s=stage.getBoundingClientRect();const tipX=r.left+r.width/2-s.left,tipY=r.top+r.height/2-s.top;c.classList.add('visible');c.style.left=(tipX-2)+'px';c.style.top=(tipY-1)+'px'}
+ function clickCursor(){const c=$('cursor');c.classList.remove('tap');void c.offsetWidth;c.classList.add('tap');sound(280,.09,'square',.045)}
+ function reset(){clear();playing=false;show('boot');$('progress').style.width='0%';$('searchIcon').classList.remove('show','clicked');$('searchWindow').classList.remove('open');$('query').textContent='';$('caret').style.display='inline-block';$('cursor').className='cursor';$('cursor').style.left='70%';$('cursor').style.top='76%';$('searchButton').classList.remove('pressed');$('resultCard').classList.remove('show');$('flash').classList.remove('on');$('clockFace').classList.remove('spin');$('modernQuery').textContent='';$('modernCaret').style.display='inline-block';$('modernProfile').classList.remove('expand');$('modernResult').classList.remove('expanding');$('miochiFull').classList.remove('show');$('miochiGreeting').classList.remove('show');$('play').textContent='▶ 再生'}
+ function progress(to,duration){const el=$('progress');el.style.transition='none';el.style.width=el.style.width||'0%';requestAnimationFrame(()=>{el.style.transition=`width ${duration}ms linear`;el.style.width=to+'%'})}
+ function typeRetro(){const keys=['k','く','くr','くる','くるs','くるす','くるすm','くるすみ','くるすみo','くるすみお'];keys.forEach((v,i)=>later(()=>{$('query').textContent=v;sound(520+(i%3)*90,.025,'square',.012)},14800+i*430));later(()=>{$('query').textContent='来栖みお';sound(940,.1,'sine',.035)},19500)}
+ function typeModern(){const keys=['k','く','くr','くる','くるs','くるす','くるすm','くるすみ','くるすみo','くるすみお'];keys.forEach((v,i)=>later(()=>{$('modernQuery').textContent=v;sound(570+(i%3)*65,.022,'sine',.009)},500+i*350));later(()=>{$('modernQuery').textContent='来栖みお';sound(980,.12,'sine',.03)},4200);later(()=>{$('modernCaret').style.display='none'},4700)}
+ function start(){reset();playing=true;$('play').textContent='↻ 最初から';sound(440,.12,'sine',.04);
+  // 1990-era boot sequence, with deliberate pauses.
+  progress(24,1500);later(()=>sound(620,.06),900);later(()=>{sound(520,.05);progress(48,1100)},1500);later(()=>sound(480,.04),2650);later(()=>{progress(69,950);sound(580,.05)},3900);later(()=>sound(500,.04),4850);later(()=>{progress(86,1200);sound(650,.05)},5350);later(()=>sound(560,.04),6550);later(()=>progress(96,850),7200);later(()=>sound(880,.1,'sine'),8250);later(()=>progress(100,350),8650);
+  later(()=>{show('desktop');$('searchIcon').classList.add('show');sound(520,.08)},9200);
+  later(()=>moveCursorTo($('magnifyTarget')),10350);later(()=>{clickCursor();$('searchIcon').classList.add('clicked')},11700);later(()=>{$('searchIcon').classList.remove('clicked');$('searchWindow').classList.add('open');sound(660,.08)},12150);
+  typeRetro();later(()=>$('caret').style.display='none',20100);later(()=>moveCursorTo($('searchButton')),20700);later(()=>{clickCursor();$('searchButton').classList.add('pressed')},22200);later(()=>$('flash').classList.add('on'),22650);
+  later(()=>{show('result');$('resultCard').classList.add('show');$('flash').classList.remove('on');sound(420,.18,'sine',.025)},23250);
+  later(()=>{show('timeJump');$('clockFace').classList.add('spin');sound(500,.2,'sawtooth',.018)},27000);
+  later(()=>{$('flash').classList.add('on')},31000);
+  later(()=>{show('modern');$('flash').classList.remove('on');sound(880,.16,'sine',.03);typeModern()},31500);
+  later(()=>{show('modernResult');sound(760,.12,'sine',.025)},37000);
+  later(()=>$('modernProfile').classList.add('expand'),39000);
+  later(()=>{$('modernResult').classList.add('expanding');show('miochiScene');$('miochiFull').classList.add('show');sound(990,.25,'sine',.035)},40300);
+  later(()=>$('miochiGreeting').classList.add('show'),41600);
+  later(()=>{playing=false;$('play').textContent='↻ 最初から'},44500);
+ }
+ $('play').addEventListener('click',start);
+ // Keep explicit user gesture for reliable audio playback on iPhone.
+})();
+</script>
+</body>
+</html>
