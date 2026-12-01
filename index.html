@@ -77,9 +77,48 @@ body{display:grid;place-items:center}.wrap{width:min(100vw,56.25vh);height:min(1
 @keyframes glitchShift{0%{transform:translateX(-5%);opacity:.2}50%{transform:translateX(4%);opacity:.8}100%{transform:translateX(-2%);opacity:.45}}
 /* analog clock transition */
 #timeJump{background:radial-gradient(circle at 50% 42%,#fff9ee 0 22%,#f1d5dc 68%,#d9aabd);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px}
-.clock-face{width:70%;max-width:310px;aspect-ratio:1;border-radius:50%;position:relative;background:radial-gradient(circle at 35% 28%,#fffef8,#f2e6d7 72%,#d9c2b7);border:9px solid #b88e82;box-shadow:0 0 0 5px #f9eadb,0 0 0 8px #8e6d70, inset 0 4px 14px #8a6b6655,0 18px 32px #79566b55}
-.clock-face:before{content:"";position:absolute;inset:8px;border:2px solid #c9a58e;border-radius:50%;box-shadow:inset 0 0 0 3px #fff9ee}
-.clock-face:after{content:"";position:absolute;inset:18px;border-radius:50%;background:repeating-conic-gradient(from 0deg,#806a67 0deg 1deg,transparent 1deg 6deg);mask:radial-gradient(circle,transparent 0 87%,#000 88% 91%,transparent 92%);}
+
+.clock-face{
+ width:70%;
+ max-width:310px;
+ aspect-ratio:1;
+ border-radius:50%;
+ position:relative;
+ background:
+  radial-gradient(circle at 35% 28%,#fff4d5 0,#d9bd85 48%,#987044 85%,#513522 100%);
+ border:10px solid #493023;
+ box-shadow:
+  0 0 0 4px #c79a52,
+  0 0 0 8px #38231c,
+  0 0 0 11px #d4ad69,
+  0 0 30px #6d392e88,
+  0 18px 35px #38212c88,
+  inset 0 0 0 3px #f4dfaa,
+  inset 0 0 25px #57361d;
+}
+.clock-face:before{
+ content:"";
+ position:absolute;
+ inset:8px;
+ border:3px double #75502d;
+ border-radius:50%;
+ box-shadow:
+  inset 0 0 0 3px #e9d09a,
+  0 0 0 2px #fff0c4;
+}
+.clock-face:after{
+ content:"";
+ position:absolute;
+ inset:18px;
+ border-radius:50%;
+ background:repeating-conic-gradient(
+  from 0deg,
+  #56391f 0deg 1deg,
+  transparent 1deg 6deg
+ );
+ mask:radial-gradient(circle,transparent 0 87%,#000 88% 91%,transparent 92%);
+}
+
 .clock-number{position:absolute;z-index:2;left:50%;top:50%;font: bold clamp(13px,4vw,20px) Georgia,serif;color:#735b5c;width:24px;height:24px;text-align:center;line-height:24px;transform:translate(-50%,-50%)}
 .n12{top:13%}.n1{left:70%;top:20%}.n2{left:82%;top:35%}.n3{left:87%;top:50%}.n4{left:82%;top:65%}.n5{left:70%;top:80%}.n6{top:87%}.n7{left:30%;top:80%}.n8{left:18%;top:65%}.n9{left:13%;top:50%}.n10{left:18%;top:35%}.n11{left:30%;top:20%}
 .clock-hand{position:absolute;z-index:4;left:50%;bottom:50%;border-radius:8px;transform-origin:50% 100%;transform:translateX(-50%) rotate(0deg)}
@@ -146,13 +185,13 @@ body{display:grid;place-items:center}.wrap{width:min(100vw,56.25vh);height:min(1
    </div><div class="year-counter" id="yearCounter">1990</div><div class="time-caption">TIME MOVES FORWARD</div>
   </section>
   <section class="scene" id="modern">
-   <div class="modern-topbar"><span>◈ MIO SEARCH</span><span>2026</span></div>
+   <div class="modern-topbar"><span>◈ SEARCH</span><span>2026</span></div>
    <div class="modern-content"><div class="modern-logo">search<span>.</span></div><div class="modern-tagline">DISCOVER YOUR WORLD</div>
     <div class="modern-field"><span id="modernQuery"></span><i id="modernCaret"></i></div><div class="modern-search-button" id="modernSearchButton">検索　⌕</div>
    </div><div class="modern-footer">A NEW WAY TO FIND</div>
   </section>
   <section class="scene" id="modernResult">
-   <div class="modern-result-top">検索結果 <span>約 1 件</span></div>
+   <div class="modern-result-top">検索結果 <span>約 10,000 件</span></div>
    <div class="modern-profile" id="modernProfile"><div class="profile-image"><img src="miochi.png" alt="来栖みお" onerror="this.style.display='none';this.parentElement.classList.add('no-image')"></div><div class="profile-info"><div class="profile-name">来栖みお</div><div class="profile-url">PROFILE / KURUSU MIO</div><div class="profile-note">見つけた。</div></div></div>
   </section>
   <section class="scene" id="miochiScene"><div class="miochi-light"></div><div class="miochi-full" id="miochiFull"><img src="miochi.png" alt="来栖みお" onerror="this.style.opacity='0'"></div><div class="miochi-greeting" id="miochiGreeting">はじめまして！</div><div class="miochi-name">KURUSU MIO</div></section>
@@ -175,7 +214,22 @@ body{display:grid;place-items:center}.wrap{width:min(100vw,56.25vh);height:min(1
  function reset(){clear();playing=false;show('boot');$('progress').style.width='0%';$('searchIcon').classList.remove('show','clicked');$('searchWindow').classList.remove('open');$('query').textContent='';$('caret').style.display='inline-block';$('cursor').className='cursor';$('cursor').style.left='70%';$('cursor').style.top='76%';$('searchButton').classList.remove('pressed');$('resultCard').classList.remove('show');$('result').classList.remove('glitching');$('flash').classList.remove('on');$('clockFace').classList.remove('spin','reveal');$('yearCounter').textContent='1990';$('modernQuery').textContent='';$('modernCaret').style.display='inline-block';$('modernProfile').classList.remove('expand');$('modernResult').classList.remove('expanding');$('miochiFull').classList.remove('show');$('miochiGreeting').classList.remove('show');$('play').textContent='▶ 再生'}
  function progress(to,duration){const el=$('progress');el.style.transition='none';el.style.width=el.style.width||'0%';requestAnimationFrame(()=>{el.style.transition=`width ${duration}ms linear`;el.style.width=to+'%'})}
  function typeRetro(){const keys=['k','く','くr','くる','くるs','くるす','くるすm','くるすみ','くるすみお'];keys.forEach((v,i)=>later(()=>{$('query').textContent=v;sound(520+(i%3)*90,.025,'square',.012)},14800+i*430));later(()=>{$('query').textContent='来栖みお';sound(940,.1,'sine',.035)},19500)}
- function countYears(){for(let y=1991;y<=2027;y++){later(()=>{$('yearCounter').textContent=String(y);sound(180+(y%5)*18,.018,'sine',.006)},700+(y-1990)*78)}}
+ 
+function countYears(){
+ const duration=5100;
+ const steps=37;
+
+ for(let i=1;i<=steps;i++){
+  const year=1990+i;
+  const delay=duration*i/steps;
+
+  later(()=>{
+   $('yearCounter').textContent=String(year);
+   sound(180+(year%5)*18,.018,'sine',.006);
+  },delay);
+ }
+}
+
  function typeModern(){const keys=['k','く','くr','くる','くるs','くるす','くるすm','くるすみ','くるすみお'];keys.forEach((v,i)=>later(()=>{$('modernQuery').textContent=v;sound(570+(i%3)*65,.022,'sine',.009)},500+i*350));later(()=>{$('modernQuery').textContent='来栖みお';sound(980,.12,'sine',.03)},4200);later(()=>{$('modernCaret').style.display='none'},4700)}
  function start(){reset();playing=true;$('play').textContent='↻ 最初から';sound(440,.12,'sine',.04);
   // 1990-era boot sequence, with deliberate pauses.
